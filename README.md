@@ -1,14 +1,29 @@
-# AccountYar | اکانت‌یار
+# AccountYar · اکانت‌یار
 
-**Offline Android subscription reminders and an encrypted account vault, with a Persian-first interface.**
+**Track subscription renewals on Android, even when you’re offline.**
 
-[فارسی](README-fa.md) · [User guide / راهنمای استفاده](docs/USER_GUIDE.fa.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+[راهنمای فارسی](README-fa.md) · [User guide](docs/USER_GUIDE.fa.md) · [Build](#build-from-source) · [Tests](#tests-and-ci) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-AccountYar helps you keep subscription renewal dates and account credentials in one local app. Add your own accounts, see which subscriptions are approaching expiry, and receive reminders **7, 3, and 1 days before** the saved expiration date. The initial account list is empty.
+AccountYar is a Persian-first Android app by [Hamid Saeedi](https://github.com/hamidsaeedi7). It keeps renewal dates and optional login details on the device. You can use reminders without storing passwords.
 
-Created and maintained by **Hamid Saeedi | AI & Automation**.
+**Android 11+ · Native Java · Solar Hijri calendar · RTL · No Internet permission**
 
 > **Early-stage project:** the implementation has passed focused emulator and core tests, but has not received an independent security audit. Evaluate it with test data before relying on it for important credentials. A future desktop app is planned; desktop support and synchronization are not available in this version.
+
+## Try a renewal
+
+1. Add a fictional subscription with a monthly cycle. Start with the 31st of Shahrivar.
+2. Tap **تمدید کردم** (Renewed). Mehr has 30 days, so the suggested date is 30 Mehr. Review it before confirming.
+3. Check the renewal history. AccountYar retains the original day for future months that have 31 days.
+4. Grant notification permission and use **Test notification** in Settings. Regular reminders are scheduled 7, 3 and 1 days before expiry.
+
+### Engineering notes
+
+| Design question | Implementation |
+| --- | --- |
+| What if a month is shorter? | [Jalali.java](app/src/main/java/ir/legendcoder/accountyar/Jalali.java) uses the original day or the last valid day, whichever comes first. |
+| How can dates be checked independently? | [Calendar comparison](scripts/check-jalali.mjs) checks the conversion against the Persian calendar in ICU/Intl. |
+| Where is account data stored? | The local vault stays on the device. Review [backup and privacy limitations](#security-and-privacy) before importing or replacing data. |
 
 ## Features
 
